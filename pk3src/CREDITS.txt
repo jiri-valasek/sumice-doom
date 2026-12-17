@@ -1,0 +1,5 @@
+Šumice – retro FPS (demo)
+
+Mapová data © přispěvatelé OpenStreetMap (ODbL), https://www.openstreetmap.org/copyright
+Výškopis © ČÚZK, DMR 5G (otevřená data)
+Textury a sprity: procedurálně generované (tools/make_textures.py)

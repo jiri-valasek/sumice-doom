@@ -1,0 +1,19 @@
+// Šumice – demo (GZDoom)
+clearepisodes
+episode MAP01
+{
+	name = "Sumice"
+	key = "s"
+}
+
+map MAP01 "Sumice - stred obce"
+{
+	levelnum = 1
+	sky1 = "SUMSKY", 0
+	music = ""
+	nointermission
+	outsidefog = "b4c4d0"
+	outsidefogdensity = 22
+	lightmode = 2
+	noinfighting
+}

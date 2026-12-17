@@ -1,0 +1,23 @@
+version "4.10"
+// Ladicí kamera: tools/shots.sh "X Y úhel sklon výška"
+class SumCam : EventHandler
+{
+	override void NetworkProcess(ConsoleEvent e)
+	{
+		if (e.Name ~== "cam")
+		{
+			let p = players[e.Player].mo;
+			if (!p) return;
+			double x = e.Args[0], y = e.Args[1];
+			int packed = e.Args[2];   // úhel*1e6 + (sklon+90)*1e3 + výška/4
+			double ang = packed / 1000000;
+			double pit = (packed / 1000) % 1000 - 90;
+			double hgt = (packed % 1000) * 4;
+			double z = p.GetZAt(x, y, 0, GZF_ABSOLUTEPOS);
+			p.SetOrigin((x, y, z + hgt), false);
+			p.A_SetAngle(ang);
+			p.A_SetPitch(pit);
+			p.vel = (0, 0, 0);
+		}
+	}
+}
