@@ -12,8 +12,6 @@ map MAP01 "Sumice - stred obce"
 	sky1 = "SUMSKY", 0
 	music = ""
 	nointermission
-	outsidefog = "b4c4d0"
-	outsidefogdensity = 22
-	lightmode = 2
+	lightmode = 8
 	noinfighting
 }

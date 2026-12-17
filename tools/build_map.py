@@ -504,9 +504,10 @@ def main():
                 pl = (0.0, 0.0, float(h.mean()))
             nrm = np.array([-pl[0], -pl[1], 1.0]); nrm /= np.linalg.norm(nrm)
             shade = float(nrm @ sun)
-            light = int(np.clip(150 + 90 * shade, 128, 236))
+            # doomovské světlo: po skocích 8, svahy od slunce tmavší
+            light = int(np.clip(184 + 160 * (shade - 0.84), 152, 208)) // 8 * 8
             if meta['flat'] in ('WATER', 'POND'):
-                light = 200
+                light = 184
             sectors.append(dict(plane=pl, flat=meta['flat'], light=light, rot=0.0, kind='terrain', cpt=tuple(P.mean(axis=0))))
             tri_sector[ti] = len(sectors) - 1
         else:
@@ -514,7 +515,7 @@ def main():
                 pl = meta['plane']
                 nrm = np.array([-pl[0], -pl[1], 1.0]); nrm /= np.linalg.norm(nrm)
                 shade = float(nrm @ sun)
-                light = int(np.clip(140 + 100 * shade, 120, 240))
+                light = int(np.clip(176 + 120 * (shade - 0.75), 136, 224)) // 8 * 8
                 sectors.append(dict(plane=pl, flat=meta['flat'], light=light, rot=meta.get('rot', 0.0),
                                     kind=meta['kind'], wall=meta.get('wall'), bid=meta.get('bid'),
                                     cpt=tuple(TV[TT[ti]].mean(axis=0))))

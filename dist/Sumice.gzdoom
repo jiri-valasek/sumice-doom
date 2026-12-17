@@ -1,1 +1,1 @@
--iwad /userdata/roms/gzdoom/freedoom2.wad -file /userdata/roms/gzdoom/sumice-demo.pk3
+-iwad /userdata/roms/gzdoom/freedoom2.wad -file /userdata/roms/gzdoom/sumice-demo.pk3 +vid_rendermode 0 +vid_scalemode 6
