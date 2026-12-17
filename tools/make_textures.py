@@ -444,11 +444,11 @@ def flat(name, a):
 def grass(name, c1, c2, seed, flowers=0, dry=0.0):
     rng = np.random.default_rng(seed)
     w = h = 64
-    a = base(c1, w, h, seed, 0.22, 0.25, 16)
+    a = base(c1, w, h, seed, 0.10, 0.22, 16)
     m = fbm(w, h, 16, seed + 3) > 0.55
     a[m] = base(c2, w, h, seed + 4, 0.22, 0.2, 8)[m]
     # stébla: světlý pixel nad tmavým
-    for _ in range(260):
+    for _ in range(90):
         x, y = rng.integers(0, w), rng.integers(1, h)
         a[y, x] *= 0.6
         a[y - 1, x] *= 1.35
@@ -463,7 +463,7 @@ def grass(name, c1, c2, seed, flowers=0, dry=0.0):
 
 def field(name, c, seed, period=8, crop=None):
     w = h = 64
-    a = base(c, w, h, seed, 0.2, 0.18, 16)
+    a = base(c, w, h, seed, 0.10, 0.16, 16)
     for j in range(h):
         k = j % period
         if k == 0:
@@ -522,7 +522,7 @@ def roof(name, c, seed, row=8, col=8, metal=False):
 def asphalt(name, c, seed, cracks=3):
     rng = np.random.default_rng(seed)
     w = h = 64
-    a = base(c, w, h, seed, 0.30, 0.16, 16)
+    a = base(c, w, h, seed, 0.14, 0.14, 16)
     for _ in range(150):
         x, y = rng.integers(0, w), rng.integers(0, h)
         a[y, x] *= rng.choice([0.6, 1.4])
@@ -559,7 +559,7 @@ def pavers(name, c, seed):
 def pebbles(name, c, seed, n=180, size=(1, 3)):
     rng = np.random.default_rng(seed)
     w = h = 64
-    a = base(c, w, h, seed, 0.25, 0.22, 16)
+    a = base(c, w, h, seed, 0.12, 0.2, 16)
     for _ in range(n):
         x, y = rng.integers(0, w - 4), rng.integers(0, h - 4)
         s = rng.integers(*size)
@@ -694,7 +694,7 @@ def leafy_tree(name, w, h, crown_h, seed, c='#4a7a2c', fruit=False, bush=False):
         newp = blob
         lum[newp] = l[newp]
         leaves |= blob
-    tex = base(c, w, h, seed + 2, 0.25, 0.15, 4)
+    tex = base(c, w, h, seed + 2, 0.10, 0.12, 4)
     col = tex * lum[:, :, None].clip(0.35, 1.5)
     # díry v koruně (tmavé mezery)
     holes = leaves & (vnoise(w, h, 3, seed + 3) > 0.78)
@@ -721,7 +721,7 @@ def conifer(name, w, h, seed):
     cx = w / 2
     tr_ = slice(int(cx - 2), int(cx + 2))
     a[h - 16:h, tr_] = hexc('#4a3220'); m[h - 16:h, tr_] = True
-    tex = base('#2e5a2c', w, h, seed, 0.25, 0.15, 4)
+    tex = base('#2e5a2c', w, h, seed, 0.10, 0.12, 4)
     tiers = 7
     for t in range(tiers):
         y0 = int(t * (h - 16) / tiers * 0.86)
@@ -774,12 +774,12 @@ def make_sky():
     a[under] = hexc('#c7c7c7')
     top_e = m & ~np.roll(m, 2, 0)
     a[top_e] = hexc('#ffffff')
-    ridge = (h * 0.78 + 10 * fbm(w, 1, 64, 81)[0] + 5 * fbm(w, 1, 8, 82)[0]).astype(int)
+    ridge = (h * 0.90 + 5 * fbm(w, 1, 64, 81)[0] + 3 * fbm(w, 1, 8, 82)[0]).astype(int)
     for x in range(w):
         r = ridge[x] - (rng.integers(0, 4) if rng.random() < 0.5 else 0)
-        a[r:, x] = hexc('#3f5f2f') if rng.random() < 0.5 else hexc('#375527')
-        a[r, x] = hexc('#4f7f3f')
-    a[int(h * 0.92):, :] = hexc('#2b3f1f')
+        a[r:, x] = hexc('#8b9f7b') if rng.random() < 0.5 else hexc('#7f977f')   # vzdálený les v oparu
+        a[r, x] = hexc('#9fb39f')
+    a[int(h * 0.96):, :] = hexc('#6f8f6f')
     save(a, os.path.join(OUT, 'textures', 'SUMSKY.png'))
 
 

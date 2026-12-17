@@ -12,6 +12,6 @@ map MAP01 "Sumice - stred obce"
 	sky1 = "SUMSKY", 0
 	music = ""
 	nointermission
-	lightmode = 8
+	lightmode = 1
 	noinfighting
 }

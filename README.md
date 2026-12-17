@@ -21,7 +21,7 @@ domy, silnice, chodníky, Olšava, trať, pole a kopce sedí s realitou.
 - **34 monster z Freedoomu** po ulicích: u kostela zombíci, dál brokovníci a impové, na okrajích i démoni
   (na lehké obtížnosti jen polovina)
 - u věže kostela **brokovnice**, náboje a lékárnička, po vsi další náboje a zdraví
-- **vzhled jako Doom z roku 1993**: paleta Doomu (256 barev), rozlišení 320 × 200, softwarový renderer,
+- **vzhled jako Doom z roku 1993**: paleta Doomu (256 barev), rozlišení 640 × 400 s ostrými pixely,
   špinavé textury s plastickými hranami, stromy s tmavým obrysem, malovaná obloha s lesem na obzoru
 
 Všechny textury jsou zatím **vygenerované programem** (`tools/make_textures.py`). Později k nim přibudou fotky šumických fasád.
@@ -30,10 +30,12 @@ Všechny textury jsou zatím **vygenerované programem** (`tools/make_textures.p
 
 Doomovský vzhled zapínají parametry GZDoomu (jsou už v `dist/Sumice.bat`, `dist/Sumice.gzdoom` a v příkazu níž):
 
-- `+vid_scalemode 6 +vid_scale_linear 0`: vnitřní rozlišení 320 × 200, ostré pixely
+- `+vid_scalemode 2 +vid_scale_linear 0`: vnitřní rozlišení 640 × 400, ostré pixely (`6` = původních 320 × 200,
+  na velké obrazovce je ale dálka nečitelná)
 - `+gl_texture_filter 0 +gl_texture_filter_anisotropic 1`: textury bez vyhlazování
 - `+gl_tonemap 5`: výstup převedený do palety Doomu
-- `+gl_lightmode 2`: světlo jako ve vanilla Doomu
+- `+gl_lightmode 1`: softwarové světlo jako v Doomu, ale bez blátivé tmy v dálce
+- `+st_scale 2`: stavový řádek ve velikosti jako v původním Doomu
 - `+vid_rendermode 4`: hardwarový renderer. Softwarový (`0`) vypadá ještě autentičtěji, ale na některých
   počítačích kreslí šikmý terén špatně (pruhy přes celou obrazovku), takže ho nepoužíváme.
 
@@ -53,7 +55,7 @@ Potřebuješ:
 3. Poklepej na `Sumice.bat`. Nebo spusť ručně:
 
 ```bash
-gzdoom -iwad freedoom2.wad -file sumice-demo.pk3 +vid_rendermode 4 +vid_scalemode 6 +vid_scale_linear 0 +gl_texture_filter 0 +gl_texture_filter_anisotropic 1 +gl_tonemap 5 +gl_lightmode 2
+gzdoom -iwad freedoom2.wad -file sumice-demo.pk3 +vid_rendermode 4 +vid_scalemode 2 +vid_scale_linear 0 +gl_texture_filter 0 +gl_texture_filter_anisotropic 1 +gl_tonemap 5 +gl_lightmode 1 +st_scale 2
 ```
 
 ### Na Odroidu (Batocera)
@@ -67,7 +69,7 @@ gzdoom -iwad freedoom2.wad -file sumice-demo.pk3 +vid_rendermode 4 +vid_scalemod
 Soubor `Sumice.gzdoom` obsahuje jen parametry pro GZDoom: cesty k WADu a pk3 a retro vzhled.
 
 **Výkon:** mapa má asi 25 000 sektorů a 39 000 čar. Na PC je to v pohodě, na slabém procesoru Odroidu to může
-být těžké. Zobrazení FPS zapneš v konzoli GZDoomu příkazem `vid_fps 1`. Vnitřní rozlišení 320 × 200 by mělo být pro Odroid úleva.
+být těžké. Zobrazení FPS zapneš v konzoli GZDoomu příkazem `vid_fps 1`. Na Odroidu (obrazovka 854 × 480) se dá zkusit i `+vid_scalemode 6` (320 × 200), ulehčí to výkonu.
 Kdyby to sekalo, umí generátor síť prořídit nebo výřez zmenšit.
 
 ## Jak to funguje
