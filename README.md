@@ -25,12 +25,17 @@ Všechny textury jsou zatím **vygenerované programem** (`tools/make_textures.p
 
 ### Retro vzhled
 
-Pravý doomovský vzhled zapnou dva parametry GZDoomu (jsou už v souboru `Sumice.gzdoom` a v příkazu níž):
+Doomovský vzhled zapínají parametry GZDoomu (jsou už v `dist/Sumice.bat`, `dist/Sumice.gzdoom` a v příkazu níž):
 
-- `+vid_rendermode 0`: softwarový renderer s paletou (jako původní Doom, světlo do dálky tmavne po skocích)
-- `+vid_scalemode 6`: vnitřní rozlišení 320 × 200
+- `+vid_scalemode 6 +vid_scale_linear 0`: vnitřní rozlišení 320 × 200, ostré pixely
+- `+gl_texture_filter 0 +gl_texture_filter_anisotropic 1`: textury bez vyhlazování
+- `+gl_tonemap 5`: výstup převedený do palety Doomu
+- `+gl_lightmode 2`: světlo jako ve vanilla Doomu
+- `+vid_rendermode 4`: hardwarový renderer. Softwarový (`0`) vypadá ještě autentičtěji, ale na některých
+  počítačích kreslí šikmý terén špatně (pruhy přes celou obrazovku), takže ho nepoužíváme.
 
-Mod si je zatím nastavit sám nesmí. Až z dema bude samostatná hra s vlastním IWADem, nastaví se samy (lump `DEFCVARS`).
+Mod si tyhle volby zatím nastavit sám nesmí. Až z dema bude samostatná hra s vlastním IWADem, nastaví se samy (lump `DEFCVARS`).
+GZDoom si je uloží napořád. Pro jiné hry je vrátíš v menu Options → Display Options, nebo spuštěním s `+vid_scalemode 0 +gl_texture_filter 4`.
 
 ## Jak hrát
 
@@ -41,13 +46,12 @@ Potřebuješ:
 ### Na PC
 
 1. Nainstaluj GZDoom: https://zdoom.org/downloads
-2. Spusť:
+2. Do složky s `gzdoom.exe` dej `freedoom2.wad`, `sumice-demo.pk3` a `dist/Sumice.bat`.
+3. Poklepej na `Sumice.bat`. Nebo spusť ručně:
 
 ```bash
-gzdoom -iwad freedoom2.wad -file sumice-demo.pk3 +vid_rendermode 0 +vid_scalemode 6
+gzdoom -iwad freedoom2.wad -file sumice-demo.pk3 +vid_rendermode 4 +vid_scalemode 6 +vid_scale_linear 0 +gl_texture_filter 0 +gl_texture_filter_anisotropic 1 +gl_tonemap 5 +gl_lightmode 2
 ```
-
-Na Windows to samé napiš do zástupce `gzdoom.exe` (Vlastnosti → Cíl).
 
 ### Na Odroidu (Batocera)
 
@@ -60,7 +64,7 @@ Na Windows to samé napiš do zástupce `gzdoom.exe` (Vlastnosti → Cíl).
 Soubor `Sumice.gzdoom` obsahuje jen parametry pro GZDoom: cesty k WADu a pk3 a retro vzhled.
 
 **Výkon:** mapa má asi 25 000 sektorů a 39 000 čar. Na PC je to v pohodě, na slabém procesoru Odroidu to může
-být těžké. Zobrazení FPS zapneš v konzoli GZDoomu příkazem `vid_fps 1`. Softwarový renderer v 320 × 200 by měl být pro Odroid spíš úleva.
+být těžké. Zobrazení FPS zapneš v konzoli GZDoomu příkazem `vid_fps 1`. Vnitřní rozlišení 320 × 200 by mělo být pro Odroid úleva.
 Kdyby to sekalo, umí generátor síť prořídit nebo výřez zmenšit.
 
 ## Jak to funguje
