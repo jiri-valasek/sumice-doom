@@ -3,7 +3,7 @@
 Retro střílečka na enginu Doomu (GZDoom), která se odehrává ve skutečných Šumicích (okres Uherské Hradiště).
 Cílové zařízení je **Odroid Go Super s Batocerou**, hraje se ale i na PC.
 
-Tohle je **první demo**: střed obce bez nepřátel, jen na procházení. Mapa je vygenerovaná ze skutečných dat:
+Tohle je **první demo**: střed obce s pár monstry z Freedoomu. Mapa je vygenerovaná ze skutečných dat:
 domy, silnice, chodníky, Olšava, trať, pole a kopce sedí s realitou.
 
 ![Hlavní silnice](docs/hlavni-silnice.png)
@@ -18,6 +18,9 @@ domy, silnice, chodníky, Olšava, trať, pole a kopce sedí s realitou.
 - **terén ze skutečného výškopisu** ČÚZK (svahy, údolí Olšavy, kopce kolem)
 - silnice, chodníky, polní cesty, Olšava a potoky, rybníky, trať, mosty, hřiště
 - **2 600 stromů**: zahrady, sady, lesy, jehličnany
+- **34 monster z Freedoomu** po ulicích: u kostela zombíci, dál brokovníci a impové, na okrajích i démoni
+  (na lehké obtížnosti jen polovina)
+- u věže kostela **brokovnice**, náboje a lékárnička, po vsi další náboje a zdraví
 - **vzhled jako Doom z roku 1993**: paleta Doomu (256 barev), rozlišení 320 × 200, softwarový renderer,
   špinavé textury s plastickými hranami, stromy s tmavým obrysem, malovaná obloha s lesem na obzoru
 

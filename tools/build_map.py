@@ -309,6 +309,83 @@ def fit_plane(pts, hs):
     return (a * d[0], a * d[1], c)
 
 
+def free_spot(p, roof_union, tree_pts, r=1.2):
+    """místo na terénu: ne v domě, ne těsně u stromu"""
+    pt = Point(p)
+    if roof_union.distance(pt) < r:
+        return False
+    return not any(math.hypot(p[0] - t[0], p[1] - t[1]) < r + 0.8 for t in tree_pts)
+
+
+def place_gameplay(start, roof_union, FL):
+    """zbraň, náboje a lékárničky u kostela + monstra (Freedoom) po ulicích"""
+    out = []
+    tree_pts = [to_local(t[:2]) for t in M['trees']]
+    near_tree = [t for t in tree_pts if math.hypot(t[0] - start[0], t[1] - start[1]) < 80]
+
+    def item(kind, p, angle=0, flags=FL):
+        out.append(dict(type=kind, x=round(p[0] * U, 1), y=round(p[1] * U, 1), angle=angle, **flags))
+
+    # u věže kostela: brokovnice, krabice nábojů, lékárnička
+    sx, sy = start
+    for kind, (dx, dy) in ((2001, (9, 0)), (2049, (9, -3)), (2011, (9, 3)), (2008, (12, -5))):
+        p = (sx + dx, sy + dy)
+        for k in range(12):
+            if free_spot(p, roof_union, near_tree):
+                break
+            p = (p[0] - 1.0, p[1] + (0.7 if k % 2 else -0.7))
+        item(kind, p)
+
+    # kandidáti: body na ulicích a chodnících
+    cand = []
+    for r in M['roads']:
+        if r['t'] not in ('secondary', 'residential', 'service', 'unclassified', 'footway', 'track'):
+            continue
+        for q in r['p'][::6]:
+            p = to_local(q)
+            if not (PLAY[0] + 20 < p[0] < PLAY[2] - 20 and PLAY[1] + 20 < p[1] < PLAY[3] - 20):
+                continue
+            d = math.hypot(p[0] - sx, p[1] - sy)
+            if 55 < d < 520:
+                cand.append((p, d))
+    rnd = random.Random(1993)
+    rnd.shuffle(cand)
+    tree_set = [t for t in tree_pts if PLAY[0] < t[0] < PLAY[2] and PLAY[1] < t[1] < PLAY[3]]
+    from shapely import STRtree
+    ttree = STRtree([Point(t) for t in tree_set])
+    chosen = []
+    for p, d in cand:
+        if any(math.hypot(p[0] - c[0], p[1] - c[1]) < 22 for c, _ in chosen):
+            continue
+        if roof_union.distance(Point(p)) < 1.5 or len(ttree.query(Point(p), predicate='dwithin', distance=2.0)):
+            continue
+        chosen.append((p, d))
+        if len(chosen) >= 46:
+            break
+    # monstra: blíž ke kostelu slabší, dál silnější
+    nmon = 0
+    for i, (p, d) in enumerate(chosen):
+        if i < 34:
+            if d < 150:
+                kind = rnd.choice([3004, 3004, 3004, 9])            # zombík, brokovník
+            elif d < 300:
+                kind = rnd.choice([3004, 9, 9, 3001])               # + imp
+            else:
+                kind = rnd.choice([9, 3001, 3001, 3002])            # + démon
+            # na lehké obtížnosti jen každé druhé
+            fl = dict(FL)
+            if i % 2:
+                fl.update(skill1=False, skill2=False)
+            ang = int(math.degrees(math.atan2(sy - p[1], sx - p[0]))) % 360
+            item(kind, p, ang, fl)
+            nmon += 1
+        else:
+            # náboje a zdraví po vsi
+            item(rnd.choice([2007, 2008, 2008, 2049, 2011, 2012]), p)
+    log('monster:', nmon, 'předmětů:', len(out) - nmon)
+    return out
+
+
 def main():
     outer = sbox(*OUTER)
     layers = []   # (geom, meta) v pořadí priority (první vyhrává)
@@ -639,6 +716,7 @@ def main():
                            angle=rnd.randrange(0, 360, 45), scale=round(max(0.55, min(1.6, sc)), 2), **FL))
         ntrees += 1
     log('stromů:', ntrees)
+    things += place_gameplay(start, roof_union, FL)
 
     # --- zápis TEXTMAP ---------------------------------------------------------------
     def fmt(v):
